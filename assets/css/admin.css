@@ -1,0 +1,233 @@
+/* VinayPN Migration admin — soft, calm, readable. Montserrat is bundled (SIL OFL 1.1). */
+@font-face {
+	font-family: "VPNM Montserrat";
+	src: url("../fonts/Montserrat-Variable.ttf") format("truetype");
+	font-weight: 300 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+.vpnm {
+	--ink: #2f3452;
+	--ink-2: #5b6183;
+	--ink-3: #8a8fab;
+	--bg: #f5f6fb;
+	--card: #ffffff;
+	--line: #e7e9f3;
+	--lilac: #8e9cf0;
+	--lilac-d: #6f7fe0;
+	--lilac-s: #eef0fd;
+	--mint: #7ccbb5;
+	--mint-s: #e8f6f1;
+	--peach: #f4b393;
+	--peach-s: #fdf0e9;
+	--rose: #e98f9c;
+	--rose-s: #fcecef;
+	--sky-s: #eaf4fd;
+	--radius: 18px;
+	--shadow: 0 1px 2px rgba(47, 52, 82, .04), 0 8px 24px rgba(47, 52, 82, .06);
+	font-family: "VPNM Montserrat", Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	color: var(--ink);
+	margin: 20px 20px 40px 0;
+	max-width: 1120px;
+	font-size: 14px;
+	line-height: 1.6;
+}
+.vpnm *, .vpnm *::before, .vpnm *::after { box-sizing: border-box; }
+.vpnm h1, .vpnm h2, .vpnm h3 { font-family: inherit; color: var(--ink); margin: 0; }
+.vpnm h2 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.vpnm h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.vpnm p { margin: 0 0 10px; }
+.vpnm code { background: none; padding: 0; }
+.vpnm [hidden] { display: none !important; }
+#wpbody-content:has(.vpnm) { background: var(--bg); }
+
+/* Header */
+.vpnm-head {
+	display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+	background: var(--card); border-radius: var(--radius); padding: 18px 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+}
+.vpnm-brand { display: flex; align-items: center; gap: 14px; }
+.vpnm-brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.vpnm-brand p { margin: 0; color: var(--ink-2); font-size: 13px; }
+.vpnm-nav { display: flex; gap: 6px; background: var(--bg); padding: 5px; border-radius: 14px; flex-wrap: wrap; }
+.vpnm-nav button {
+	font: inherit; font-weight: 600; font-size: 13px; color: var(--ink-2); background: none; border: 0;
+	padding: 9px 16px; border-radius: 10px; cursor: pointer; transition: .15s;
+}
+.vpnm-nav button:hover { color: var(--ink); }
+.vpnm-nav button.is-active { background: var(--card); color: var(--lilac-d); box-shadow: var(--shadow); }
+
+/* Views */
+.vpnm-view { display: none; background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); animation: vpnm-in .25s ease; }
+.vpnm-view.is-active { display: block; }
+@keyframes vpnm-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.vpnm-hello { font-size: 24px !important; margin-bottom: 20px !important; }
+.vpnm-lead { color: var(--ink-2); font-size: 15px; max-width: 760px; margin-bottom: 22px !important; }
+
+/* Home cards */
+.vpnm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.vpnm-card {
+	font: inherit; text-align: left; cursor: pointer; border: 1px solid var(--line); background: var(--card);
+	border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2);
+	transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.vpnm-card:hover, .vpnm-card:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--lilac); outline: none; }
+.vpnm-card strong { color: var(--ink); font-size: 16px; font-weight: 700; }
+.vpnm-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+.vpnm-icon-lilac { background: var(--lilac-s); color: var(--lilac-d); }
+.vpnm-icon-mint { background: var(--mint-s); color: #3e9c82; }
+.vpnm-icon-peach { background: var(--peach-s); color: #d4845c; }
+.vpnm-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.vpnm-facts li { background: var(--bg); border-radius: 12px; padding: 8px 14px; margin: 0; display: flex; gap: 8px; font-size: 13px; }
+.vpnm-facts span { color: var(--ink-3); }
+.vpnm-facts b { font-weight: 600; word-break: break-all; }
+
+/* Choices & panels */
+.vpnm-choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.vpnm-option {
+	display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px;
+	cursor: pointer; color: var(--ink-2); transition: .15s;
+}
+.vpnm-option:has(input:checked) { border-color: var(--lilac); background: var(--lilac-s); }
+.vpnm-option strong { color: var(--ink); }
+.vpnm-option input { margin-top: 4px; accent-color: var(--lilac-d); }
+.vpnm-pill { font-style: normal; font-size: 11px; font-weight: 700; background: var(--mint-s); color: #3e9c82; padding: 2px 8px; border-radius: 20px; margin-left: 4px; }
+.vpnm-panel { display: none; margin: 6px 0 18px; }
+.vpnm-panel.is-active, .vpnm-panel[data-move] { display: block; }
+.vpnm-steps { margin: 0 0 14px 18px; color: var(--ink-2); }
+.vpnm-steps li { margin-bottom: 4px; }
+
+/* Tabs */
+.vpnm-tabs { display: inline-flex; gap: 4px; background: var(--bg); padding: 5px; border-radius: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+.vpnm-tabs button { font: inherit; font-weight: 600; font-size: 13px; border: 0; background: none; color: var(--ink-2); padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+.vpnm-tabs button.is-active { background: var(--card); color: var(--lilac-d); box-shadow: var(--shadow); }
+
+/* Inputs */
+.vpnm-label { display: block; font-weight: 600; margin: 10px 0 6px; }
+.vpnm-label-inline { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.vpnm-input {
+	font: inherit; width: 100%; border: 1.5px solid var(--line) !important; border-radius: 12px !important; padding: 10px 12px !important;
+	background: #fbfbfe !important; color: var(--ink) !important; box-shadow: none !important; min-height: 42px;
+}
+.vpnm-input:focus { border-color: var(--lilac) !important; background: #fff !important; outline: 3px solid var(--lilac-s) !important; }
+select.vpnm-input, input[type=number].vpnm-input { width: auto; }
+.vpnm-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; font-size: 12.5px; word-break: break-all; }
+.vpnm-check { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; color: var(--ink-2); cursor: pointer; }
+.vpnm-check input { margin-top: 3px; accent-color: var(--lilac-d); }
+.vpnm-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px 18px; }
+.vpnm-hint { color: var(--ink-3); font-size: 12.5px; }
+.vpnm-row { display: flex; gap: 10px; align-items: center; }
+.vpnm-row.vpnm-wrap { flex-wrap: wrap; gap: 16px; }
+.vpnm-split { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+
+/* Buttons */
+.vpnm-btn {
+	font: inherit; font-weight: 600; border-radius: 12px; padding: 10px 18px; cursor: pointer; border: 1.5px solid transparent;
+	transition: .15s; line-height: 1.3; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.vpnm-btn:disabled { opacity: .5; cursor: not-allowed; }
+.vpnm-btn-primary { background: linear-gradient(135deg, var(--lilac), var(--lilac-d)); color: #fff; box-shadow: 0 6px 16px rgba(111, 127, 224, .28); }
+.vpnm-btn-primary:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); color: #fff; }
+.vpnm-btn-danger { background: linear-gradient(135deg, #f0a3ad, var(--rose)); color: #fff; box-shadow: 0 6px 16px rgba(233, 143, 156, .3); }
+.vpnm-btn-ghost { background: var(--card); border-color: var(--line); color: var(--ink); }
+.vpnm-btn-ghost:hover { border-color: var(--lilac); color: var(--lilac-d); }
+.vpnm-btn-link { background: none; color: var(--lilac-d); padding: 6px 4px; }
+.vpnm-btn-link:hover { text-decoration: underline; }
+.vpnm-btn-lg { padding: 13px 26px; font-size: 15px; border-radius: 14px; }
+.vpnm-actions { display: flex; gap: 10px; justify-content: flex-start; margin-top: 18px; flex-wrap: wrap; }
+
+/* More */
+.vpnm-more { border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 10px 0; background: #fcfcff; }
+.vpnm-more summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.vpnm-more[open] summary { margin-bottom: 8px; }
+
+/* Notes */
+.vpnm-note { background: var(--sky-s); border-radius: 12px; padding: 10px 14px; color: var(--ink-2); font-size: 13px; }
+.vpnm-note-warn { background: var(--peach-s); color: #8a4f33; }
+.vpnm-note-ok { background: var(--mint-s); color: #2d7663; }
+.vpnm-note-bad { background: var(--rose-s); color: #9b3b49; }
+
+/* Key box */
+.vpnm-keybox { display: flex; gap: 10px; align-items: center; background: var(--bg); padding: 12px; border-radius: 14px; flex-wrap: wrap; }
+.vpnm-keybox code { flex: 1; min-width: 220px; color: var(--ink); max-height: 90px; overflow: auto; }
+.vpnm-key-result { margin: 10px 0; }
+
+/* Drop zone */
+.vpnm-drop {
+	display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 40px 20px; cursor: pointer;
+	border: 2px dashed #cfd4f2; border-radius: var(--radius); background: #fafbff; color: var(--ink-2); transition: .15s;
+}
+.vpnm-drop:hover, .vpnm-drop.is-over { border-color: var(--lilac); background: var(--lilac-s); }
+.vpnm-drop strong { color: var(--ink); font-size: 15px; }
+.vpnm-drop-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--lilac-s); color: var(--lilac-d); display: grid; place-items: center; font-size: 24px; }
+
+/* Bars */
+.vpnm-bar { position: relative; height: 34px; background: var(--bg); border-radius: 12px; overflow: hidden; margin-top: 14px; }
+.vpnm-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--mint), var(--lilac)); transition: width .3s; }
+.vpnm-bar span { position: relative; display: block; text-align: center; line-height: 34px; font-weight: 600; font-size: 13px; }
+
+/* Lists */
+.vpnm-list { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.vpnm-item { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; flex-wrap: wrap; }
+.vpnm-item-main { flex: 1; min-width: 220px; }
+.vpnm-item-main b { display: block; word-break: break-all; font-weight: 600; }
+.vpnm-item-main span { color: var(--ink-3); font-size: 12.5px; }
+.vpnm-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; background: var(--lilac-s); color: var(--lilac-d); margin-left: 6px; }
+.vpnm-badge.scheduled { background: var(--mint-s); color: #3e9c82; }
+.vpnm-badge.safety { background: var(--peach-s); color: #c0703f; }
+.vpnm-badge.incoming { background: var(--sky-s); color: #4f86b8; }
+.vpnm-empty { text-align: center; padding: 30px; color: var(--ink-3); background: var(--bg); border-radius: 14px; }
+.vpnm-box { background: var(--bg); border-radius: 16px; padding: 18px 20px; margin-top: 10px; }
+
+/* Preview */
+.vpnm-preview { margin-top: 20px; border: 1.5px solid var(--lilac); border-radius: var(--radius); padding: 22px; background: linear-gradient(180deg, var(--lilac-s), #fff 60%); }
+.vpnm-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+.vpnm-kv div { background: #fff; border-radius: 12px; padding: 10px 12px; border: 1px solid var(--line); }
+.vpnm-kv span { display: block; color: var(--ink-3); font-size: 12px; }
+.vpnm-kv b { font-weight: 600; word-break: break-all; }
+.vpnm-arrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; border-radius: 12px; padding: 10px 14px; border: 1px solid var(--line); margin-bottom: 8px; font-size: 13px; }
+.vpnm-arrow code { word-break: break-all; }
+.vpnm-arrow i { color: var(--mint); font-style: normal; font-weight: 800; }
+.vpnm-pairs .vpnm-row { margin-bottom: 6px; }
+
+/* Undo banner */
+.vpnm-undo-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--mint-s); border-radius: var(--radius); padding: 14px 20px; margin-bottom: 18px; color: #2d7663; }
+
+/* Modal */
+.vpnm-modal { position: fixed; inset: 0; z-index: 100000; background: rgba(47, 52, 82, .35); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 20px; }
+.vpnm-modal-card { background: #fff; border-radius: 24px; padding: 34px 32px 26px; width: min(520px, 100%); text-align: center; box-shadow: 0 30px 80px rgba(47, 52, 82, .25); max-height: 92vh; overflow: auto; }
+.vpnm-modal-card h3 { font-size: 20px; margin: 14px 0 6px; }
+.vpnm-m-msg { color: var(--ink-2); min-height: 22px; }
+.vpnm-modal .vpnm-actions { justify-content: center; }
+.vpnm-ring { position: relative; width: 132px; height: 132px; margin: 0 auto; }
+.vpnm-ring svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.vpnm-ring circle { fill: none; stroke-width: 10; }
+.vpnm-ring .bg { stroke: var(--bg); }
+.vpnm-ring .fg { stroke: var(--lilac); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: calc(326.7 - 326.7 * var(--p) / 100); transition: stroke-dashoffset .5s ease; }
+.vpnm-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; font-weight: 700; }
+.vpnm-ring.is-done .fg { stroke: var(--mint); }
+.vpnm-ring.is-error .fg { stroke: var(--rose); }
+.vpnm-log { text-align: left; font-size: 11.5px; background: var(--bg); padding: 10px; border-radius: 10px; white-space: pre-wrap; max-height: 180px; overflow: auto; }
+.vpnm-modal .vpnm-note { text-align: left; margin-top: 12px; }
+
+/* Toast */
+.vpnm-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 12px; z-index: 100001; font-weight: 600; box-shadow: var(--shadow); }
+
+@media (max-width: 782px) {
+	.vpnm { margin: 10px 10px 30px 0; }
+	.vpnm-view { padding: 20px; }
+	.vpnm-nav { width: 100%; }
+	.vpnm-nav button { flex: 1; padding: 9px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.vpnm * { animation: none !important; transition: none !important; }
+}
+
+/* Developer credit */
+.vpnm-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding: 10px 6px; color: var(--ink-2); font-size: 12.5px; }
+.vpnm-foot a { color: var(--lilac-d); text-decoration: none; font-weight: 600; }
+.vpnm-foot a:hover { text-decoration: underline; }
+.vpnm-foot-logo { display: inline-flex; align-items: center; gap: 8px; }
+.vpnm-foot-logo span { color: var(--ink-2); font-weight: 500; }
+.vpnm-foot-logo img { height: 40px; width: auto; display: block; }
